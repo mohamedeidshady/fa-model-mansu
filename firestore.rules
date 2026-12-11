@@ -1,0 +1,51 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function hasProfile() { return signedIn() && exists(/databases/$(database)/documents/users/$(request.auth.uid)); }
+    function me() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data; }
+    function isPresident() { return hasProfile() && me().role == 'president'; }
+    function isCommitteeStaff(committeeId) {
+      return hasProfile() && (me().role == 'head' || me().role == 'vice') && me().committee == committeeId;
+    }
+    function isMemberOf(committeeId) {
+      return hasProfile() && me().role == 'member' && me().committee == committeeId;
+    }
+
+    match /site/{docId} {
+      allow read: if true;
+      allow write: if isPresident();
+    }
+
+    match /committees/{committeeId} {
+      allow read: if true;
+      allow create, delete: if isPresident();
+      allow update: if isPresident()
+        || (isCommitteeStaff(committeeId)
+            && request.resource.data.diff(resource.data).affectedKeys()
+                 .hasOnly(['name', 'description', 'ar', 'updatedAt', 'updatedBy']));
+    }
+
+    match /activities/{activityId} {
+      allow read: if signedIn();
+      allow create: if isPresident() || isCommitteeStaff(request.resource.data.committee);
+      allow update: if isPresident()
+        || (isCommitteeStaff(resource.data.committee) && request.resource.data.committee == resource.data.committee);
+      allow delete: if isPresident() || isCommitteeStaff(resource.data.committee);
+    }
+
+    match /materials/{materialId} {
+      allow read: if isPresident() || isCommitteeStaff(resource.data.committee) || isMemberOf(resource.data.committee);
+      allow create: if isPresident() || isCommitteeStaff(request.resource.data.committee);
+      allow update: if isPresident()
+        || (isCommitteeStaff(resource.data.committee) && request.resource.data.committee == resource.data.committee);
+      allow delete: if isPresident() || isCommitteeStaff(resource.data.committee);
+    }
+
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isPresident());
+      allow write: if isPresident();
+    }
+  }
+}

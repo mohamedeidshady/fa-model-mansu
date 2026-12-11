@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FA Model MANSU</title>
+<link rel="icon" type="image/jpeg" href="logo.jpg">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="sticky z-50 backdrop-blur border-b line">
+ <nav class="max-w-6xl mx-auto flex items-center justify-between px-5 h-16 gap-3">
+  <a href="#home" class="flex items-center gap-2.5 font-extrabold text-lg tracking-tight shrink-0">
+   <img id="navLogo" src="logo.jpg" alt="FA Model MANSU logo" class="h-9 rounded-full object-cover border line shrink-0">
+   <span id="brand">FA Model MANSU</span>
+  </a>
+  <ul id="navLinks" class="nav-links hidden lg:flex gap-6 font-semibold text-sm"></ul>
+  <div class="flex items-center gap-2">
+   <span id="roleBadge" class="badge hidden"></span>
+   <button id="authBtn" class="btn-sm">Sign in</button>
+   <button id="langBtn" class="lang-btn" type="button" aria-label="التبديل إلى العربية">عربي</button>
+   <button id="themeBtn" class="icon-btn" type="button" aria-label="Switch theme">◐</button>
+   <button id="menuBtn" class="icon-btn lg:hidden" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+  </div>
+ </nav>
+ <ul id="mobileMenu" class="nav-links lg:hidden hidden flex-col gap-1 px-5 pb-4 font-semibold"></ul>
+</header>
+
+<!-- Shown only to the President when Firestore is still empty -->
+<div id="seedBar" class="hidden max-w-6xl mx-auto px-5 mt-4">
+ <div class="notice">
+  <span id="seedMsg">Firestore has no content yet.</span>
+  <button id="seedBtn" class="btn-sm">Load starter content</button>
+ </div>
+</div>
+
+<main>
+ <!-- HERO + STATUS + STATS -->
+ <section id="home" class="max-w-6xl mx-auto px-5 pt-12 pb-16 md:pt-20 md:pb-20">
+  <div class="load max-w-4xl mx-auto text-center">
+   <div id="heroLogoWrap">
+    <img id="heroLogo" src="logo.jpg" alt="FA Model MANSU logo">
+   </div>
+   <div class="flex flex-wrap items-center justify-center gap-2.5 mb-5">
+    <span class="status-pill"><span class="status-dot" id="statusDot"></span><span id="statusText"></span></span>
+    <span class="text-xs font-semibold muted" id="heroBreadcrumb"></span>
+   </div>
+   <p class="font-semibold muted" id="heroKicker"></p>
+   <h1 class="text-5xl md:text-7xl font-extrabold leading-[1.08] tracking-tight mt-3">
+    <span id="heroTitle"></span><br><span class="agenda" id="agenda"></span>
+   </h1>
+   <p class="text-lg md:text-xl muted mt-6 max-w-2xl mx-auto leading-relaxed" id="heroText"></p>
+   <div class="flex flex-wrap justify-center gap-3 mt-8">
+    <a href="#join" class="btn btn-main" id="ctaPrimary"></a>
+    <a href="#committeesSection" class="btn btn-ghost" id="ctaSecondary"></a>
+   </div>
+   <div data-slot="editHero"></div>
+  </div>
+  <div id="statsGrid" class="mt-14 grid grid-cols-2 md:grid-cols-4 gap-4"></div>
+ </section>
+
+ <!-- MARQUEE STRIP -->
+ <div class="marquee-wrap" aria-hidden="true">
+  <div class="marquee-track text-sm font-bold tracking-wider uppercase muted" id="marqueeTrack"></div>
+ </div>
+
+ <!-- ABOUT & STORY -->
+ <section id="about" class="border-b line">
+  <div class="max-w-6xl mx-auto px-5 py-20 grid md:grid-cols-[1fr_1.3fr] gap-12">
+   <div>
+    <span class="tag" id="aboutTag"></span>
+    <h2 class="text-4xl font-extrabold tracking-tight mt-2" id="aboutHeading"></h2>
+    <p class="muted mt-4 text-lg leading-relaxed" id="aboutText"></p>
+    <div data-slot="editAbout"></div>
+   </div>
+   <dl id="pillars" class="grid sm:grid-cols-2 gap-x-8 gap-y-10"></dl>
+  </div>
+  <div class="max-w-6xl mx-auto px-5 pb-20">
+   <h3 class="text-2xl font-extrabold mb-6" id="storyHeading"></h3>
+   <div id="timelineGrid" class="grid sm:grid-cols-3 gap-4"></div>
+  </div>
+ </section>
+
+ <!-- COMMITTEES (3D FLIP CARDS) -->
+ <section id="committeesSection" class="surface border-b line">
+  <div class="max-w-6xl mx-auto px-5 py-20">
+   <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+    <div>
+     <span class="tag" id="committeesTag"></span>
+     <h2 class="text-4xl font-extrabold tracking-tight mt-2" id="committeesHeading"></h2>
+     <p class="muted mt-2 text-lg" id="committeesSub"></p>
+    </div>
+    <div data-slot="addCommittee"></div>
+   </div>
+   <div id="committees" class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+  </div>
+ </section>
+
+ <!-- ACTIVITIES -->
+ <section id="activities" class="border-b line">
+  <div class="max-w-6xl mx-auto px-5 py-20">
+   <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+    <div>
+     <span class="tag" id="activitiesTag"></span>
+     <h2 class="text-4xl font-extrabold tracking-tight mt-2" id="activitiesHeading"></h2>
+     <p class="muted mt-3 text-lg" id="activitiesSub"></p>
+    </div>
+    <div id="activitiesControls" class="flex flex-col items-start md:items-end gap-3">
+     <div id="filters" class="flex flex-wrap gap-2" role="group" aria-label="Filter activities"></div>
+     <div data-slot="addActivity"></div>
+    </div>
+   </div>
+   <div id="activitiesLocked" class="mt-10 surface border line rounded-2xl p-8 text-center max-w-xl mx-auto">
+    <p class="text-xl font-extrabold" id="actLockTitle"></p>
+    <p class="muted mt-2" id="actLockDesc"></p>
+    <button type="button" id="actLockBtn" class="btn btn-main mt-5"></button>
+   </div>
+   <div id="activityList" class="mt-10 grid md:grid-cols-2 gap-x-10"></div>
+   <p id="emptyMsg" class="hidden muted mt-8"></p>
+  </div>
+ </section>
+
+ <!-- MOMENTS GALLERY -->
+ <section id="momentsSection" class="surface border-b line">
+  <div class="max-w-6xl mx-auto px-5 py-20">
+   <span class="tag" id="momentsTag"></span>
+   <h2 class="text-4xl font-extrabold tracking-tight mt-2" id="momentsHeading"></h2>
+   <p class="muted mt-2 text-lg" id="momentsSub"></p>
+   <div id="momentsGrid" class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </div>
+ </section>
+
+ <!-- HOW TO JOIN -->
+ <section id="join" class="border-b line">
+  <div class="max-w-6xl mx-auto px-5 py-20">
+   <div class="max-w-2xl">
+    <span class="tag" id="joinTag"></span>
+    <h2 class="text-4xl font-extrabold tracking-tight mt-2" id="joinHeading"></h2>
+    <p class="muted mt-3 text-lg" id="joinSub"></p>
+   </div>
+   <div id="joinSteps" class="mt-10 grid md:grid-cols-3 gap-6"></div>
+  </div>
+ </section>
+
+ <!-- COMMITTEE MATERIALS & VIDEOS (MEMBERS ONLY) -->
+ <section id="materialsSection" class="hidden surface border-b line">
+  <div class="max-w-6xl mx-auto px-5 py-20">
+   <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+    <div>
+     <span class="tag" id="materialsBadge"></span>
+     <h2 class="text-4xl font-extrabold tracking-tight mt-2" id="materialsHeading"></h2>
+     <p class="muted mt-3 text-lg" id="materialsSub"></p>
+    </div>
+    <div data-slot="addMaterial"></div>
+   </div>
+   <div id="materialList" class="mt-10 grid md:grid-cols-2 gap-6"></div>
+   <p id="materialsEmpty" class="hidden muted mt-8"></p>
+  </div>
+ </section>
+</main>
+
+<footer class="border-t line">
+ <div class="max-w-6xl mx-auto px-5 py-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+  <div class="sm:col-span-2 lg:col-span-1">
+   <div class="flex items-center gap-2.5 font-extrabold text-lg">
+    <img src="logo.jpg" alt="FA Model MANSU logo" class="w-8 h-8 rounded-full object-cover border line shrink-0">
+    <span>FA Model MANSU</span>
+   </div>
+   <p class="muted text-sm mt-3 leading-relaxed" id="footerMission"></p>
+  </div>
+  <div>
+   <h4 class="font-extrabold text-sm uppercase tracking-wider mb-3" id="footerNavTitle"></h4>
+   <ul id="footerNav" class="space-y-2 text-sm muted"></ul>
+  </div>
+  <div>
+   <h4 class="font-extrabold text-sm uppercase tracking-wider mb-3" id="footerContactTitle"></h4>
+   <p class="text-sm muted" id="contact"></p>
+   <p class="text-sm muted mt-1" id="footerUniv"></p>
+  </div>
+  <div>
+   <h4 class="font-extrabold text-sm uppercase tracking-wider mb-3" id="footerSocialTitle"></h4>
+   <div class="flex flex-wrap gap-2 text-sm">
+    <a href="https://fa-model.com/en/models/mansu" target="_blank" rel="noopener noreferrer" class="btn-sm ghost">FA Model Network</a>
+    <a href="#join" class="btn-sm ghost" id="footerJoinLink">Join</a>
+   </div>
+  </div>
+ </div>
+ <div class="border-t line">
+  <div class="max-w-6xl mx-auto px-5 py-5 flex flex-col sm:flex-row justify-between items-center gap-3 text-sm muted">
+   <p id="footerText"></p>
+   <p dir="ltr">Made With love By: <span class="font-semibold" style="color:var(--ink)">Mohamed Eid Shady</span></p>
+  </div>
+ </div>
+</footer>
+
+<dialog id="loginDlg" class="dlg">
+ <form id="loginForm" class="flex flex-col gap-4">
+  <h2 class="text-2xl font-extrabold" id="loginTitle"></h2>
+  <label class="fld"><span id="loginUserLbl"></span><input name="username" type="text" required autocomplete="username" placeholder="president"></label>
+  <label class="fld"><span id="loginPassLbl"></span><input name="password" type="password" required autocomplete="current-password" placeholder="••••••"></label>
+  <p id="loginErr" class="err hidden"></p>
+  <div class="flex justify-end gap-2">
+   <button type="button" class="btn-sm ghost" data-close id="loginCancelBtn"></button>
+   <button type="submit" class="btn-sm" id="loginSubmitBtn"></button>
+  </div>
+ </form>
+</dialog>
+
+<dialog id="lightboxDlg" class="dlg">
+ <div class="flex flex-col gap-4">
+  <div class="flex items-center justify-between gap-3">
+   <span class="tag" id="lbTag"></span>
+   <button type="button" class="btn-sm ghost" data-close>✕</button>
+  </div>
+  <div id="lbVisual" class="h-52 rounded-xl flex items-center justify-center text-white font-extrabold text-2xl text-center p-6" style="background:linear-gradient(135deg,var(--field),#2E6B51)"></div>
+  <h3 class="text-2xl font-extrabold" id="lbTitle"></h3>
+  <p class="muted leading-relaxed" id="lbDesc"></p>
+ </div>
+</dialog>
+
+<dialog id="editDlg" class="dlg">
+ <form id="editForm" class="flex flex-col gap-4">
+  <h2 id="editTitle" class="text-2xl font-extrabold"></h2>
+  <div id="editFields" class="flex flex-col gap-4"></div>
+  <p id="editErr" class="err hidden"></p>
+  <div class="flex justify-between gap-2">
+   <button type="button" id="deleteBtn" class="btn-sm danger hidden"></button>
+   <div class="flex gap-2 ms-auto">
+    <button type="button" class="btn-sm ghost" data-close id="editCancelBtn"></button>
+    <button type="submit" id="saveBtn" class="btn-sm"></button>
+   </div>
+  </div>
+ </form>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
